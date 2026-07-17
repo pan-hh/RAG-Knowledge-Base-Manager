@@ -1,0 +1,53 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: knowledge-base-manager
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+# Milvus Configuration
+milvus:
+  host: localhost
+  port: 19530
+  collection:
+    name: knowledge_chunks
+    dimension: 128
+    index-type: IVF_FLAT
+    nlist: 128
+
+# Elasticsearch Configuration
+elasticsearch:
+  uris: http://localhost:9200
+  index:
+    name: knowledge_chunks
+
+# Chunk Configuration
+chunk:
+  strategy: overlap
+  size: 512
+  overlap: 128
+
+# Embedding Configuration
+embedding:
+  type: mock
+  dimension: 128
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.rag.kbmanager: DEBUG
+    io.milvus: INFO
+    co.elastic: INFO
